@@ -205,7 +205,43 @@ tw-passage textarea:focus {
   border-color: #80f3ff !important;
   box-shadow: 0 0 10px rgba(0, 229, 255, 0.4) !important;
 }
-</style><script role="script" id="twine-user-script" type="text/twine-javascript"></script><tw-tag name="startup" color="yellow"></tw-tag><tw-tag name="header" color="blue"></tw-tag><tw-passagedata pid="1" name="Start" tags="" position="750,325" size="100,100">(print: $img_hall)
+</style><script role="script" id="twine-user-script" type="text/twine-javascript">let lastPassage = null;
+let blockFocus = false;
+
+// Перехватываем попытку Harlowe принудительно сфокусироваться на поле ввода
+const origFocus = HTMLElement.prototype.focus;
+HTMLElement.prototype.focus = function(...args) {
+  if (blockFocus && this.tagName === 'TEXTAREA') {
+    return; // Игнорируем автофокус при загрузке параграфа
+  }
+  return origFocus.apply(this, args);
+};
+
+const scrollUp = () => {
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  const story = document.querySelector('tw-story');
+  if (story) story.scrollTop = 0;
+};
+
+const observer = new MutationObserver(() => {
+  const currentPassage = document.querySelector('tw-passage');
+  
+  if (currentPassage && currentPassage !== lastPassage) {
+    lastPassage = currentPassage;
+    
+    // На 300 мс блокируем автофокус и держим экран наверху
+    blockFocus = true;
+    scrollUp();
+    
+    setTimeout(() => {
+      scrollUp();
+      blockFocus = false; // Через 0.3 сек возвращаем обычный клик по полю
+    }, 300);
+  }
+});
+
+observer.observe(document.body, { childList: true, subtree: true });
+</script><tw-tag name="startup" color="yellow"></tw-tag><tw-tag name="header" color="blue"></tw-tag><tw-passagedata pid="1" name="Start" tags="" position="750,325" size="100,100">(print: $img_hall)
 В холле Теневой больницы для животных кромешная тьма. Генератор пуст.
 На полу лежит записка Смотрителя, а у стойки мерцает сломанный терминал. Чтобы включить Гида, введи свой Код Частоты всадника!
 
