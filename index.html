@@ -245,7 +245,8 @@ observer.observe(document.body, { childList: true, subtree: true });
 В холле Теневой больницы для животных кромешная тьма. Генератор пуст.
 На полу лежит записка Смотрителя, а у стойки мерцает сломанный терминал. Чтобы включить Гида, введи свой Код Частоты всадника!
 }
-^^Набери 3 цифры из сообщения наставника^^
+
+^^(Набери 3 цифры из сообщения наставника)^^
 {
 |box&gt;[(input-box: bind $code, &quot;X=&quot;, 1)]
 &lt;!--
@@ -313,9 +314,10 @@ observer.observe(document.body, { childList: true, subtree: true });
 
 [[Попробовать снова-&gt;Start]]
 </tw-passagedata><tw-passagedata pid="7" name="Маршрут_1_Шаг1" tags="" position="1025,150" size="100,100">{
-(set: $word to &quot;гараж&quot;)
-(set: $targetPlace to &quot;garage&quot;)
+(set: $word to (lowercase: &quot;гараж&quot;))
+(set: $targetPlace to (lowercase: &quot;garage&quot;))
 (set: $current_rule to &quot;Rule_The&quot;)
+(set: $routeTo to &quot;Маршрут_1_Шаг2&quot;)
 }
 (print: $img_blue)
 Помехи исчезают! Гид светится ровным синим светом:
@@ -326,14 +328,19 @@ observer.observe(document.body, { childList: true, subtree: true });
 |box&gt;[(input-box: bind $q1, &quot;X=&quot;, 1)]
 {
 &lt;div class=&quot;btn btn-blue btn-wide&quot;&gt;(link-repeat: &quot;Спросить Гида&quot;)[
-  (set: $clean to (lowercase: (trimmed: $q1)))
-  (if: $clean contains &quot;where is the &quot;+$targetPlace or $clean contains &quot;where&#39;s the &quot;+$targetPlace)[
-    (goto: &quot;Маршрут_1_Шаг2&quot;)
+  (set: $clean to (str-replaced:  &quot; &quot;, &quot;&quot;, (lowercase: (trimmed: $q1))))
+  (set: $clean to (str-replaced:  &quot;’&quot;, &quot;&#39;&quot;, $clean))
+  (set: $clean to (str-replaced:  &quot;`&quot;, &quot;&#39;&quot;, $clean))
+  (set: $phrase1 to (str-replaced:  &quot; &quot;, &quot;&quot;, &quot;where is the &quot; + $targetPlace))
+  (set: $phrase2 to (str-replaced:  &quot; &quot;, &quot;&quot;, &quot;where&#39;s the &quot; + $targetPlace))
+  (set: $phrase3 to (str-replaced:  &quot; &quot;, &quot;&quot;, &quot;wheres the &quot; + $targetPlace))
+  (if: $clean contains $phrase1 or $clean contains $phrase2 or $clean contains $phrase3)[
+    (goto: $routeTo)
   ]
   (else:)[
- 	(set: $q1 to &quot;&quot;)
+    (set: $q1 to &quot;&quot;)
     (replace: ?box)[(input-box: bind $q1, &quot;X=&quot;, 1)]
-    (replace: ?hint)[Гид качает головой: «Чего-то не хватает... Проверь правило про артикль (кнопка (text-style:&quot;bold&quot;)[&#39;? Help&#39;] в правом верхнем углу экрана) !»]
+    (replace: ?hint)[Гид качает головой: «Чего-то не хватает... Проверь правило про артикль (кнопка (text-style:&quot;bold&quot;)[&#39;? Help&#39;] в правом верхнем углу экрана)!»]
   ]
 ]&lt;/div&gt;
 
@@ -342,83 +349,99 @@ observer.observe(document.body, { childList: true, subtree: true });
 (set: $word to &quot;булочная&quot;)
 (set: $targetPlace to &quot;baker&quot;)
 (set: $current_rule to &quot;Rule_The&quot;)
+(set: $routeTo to &quot;Маршрут_2_Шаг2&quot;)
 }
 (print: $img_blue)
 Помехи исчезают! Гид светится ровным синим светом:
-— *Связь восстановлена! Первый сигнал маяка идет из (text-style:&quot;underline&quot;)[булочной]*.
+— *Связь восстановлена! Первый сигнал маяка идет из (text-style:&quot;underline&quot;)[булочной]*
 ^^(Смотри в своей тетради или учебнике, как пишется подчеркнутое слово). ^^
 
 ^^(Подсказка: Спроси на местном языке, где находится (print: $word)!)^^
 |box&gt;[(input-box: bind $q1, &quot;X=&quot;, 1)]
 {
 &lt;div class=&quot;btn btn-blue btn-wide&quot;&gt;(link-repeat: &quot;Спросить Гида&quot;)[
-  (set: $clean to (lowercase: (trimmed: $q1)))
-  (if: $clean contains &quot;where is the baker&quot; or $clean contains &quot;where&#39;s the baker&quot;)[
-    (goto: &quot;Маршрут_2_Шаг2&quot;)
+  (set: $clean to (str-replaced:  &quot; &quot;, &quot;&quot;, (lowercase: (trimmed: $q1))))
+  (set: $clean to (str-replaced:  &quot;’&quot;, &quot;&#39;&quot;, $clean))
+  (set: $clean to (str-replaced:  &quot;`&quot;, &quot;&#39;&quot;, $clean))
+  (set: $phrase1 to (str-replaced:  &quot; &quot;, &quot;&quot;, &quot;where is the &quot; + $targetPlace))
+  (set: $phrase2 to (str-replaced:  &quot; &quot;, &quot;&quot;, &quot;where&#39;s the &quot; + $targetPlace))
+  (set: $phrase3 to (str-replaced:  &quot; &quot;, &quot;&quot;, &quot;wheres the &quot; + $targetPlace))
+  (if: $clean contains $phrase1 or $clean contains $phrase2 or $clean contains $phrase3)[
+    (goto: $routeTo)
   ]
- (else:)[
- 	(set: $q1 to &quot;&quot;)
+  (else:)[
+    (set: $q1 to &quot;&quot;)
     (replace: ?box)[(input-box: bind $q1, &quot;X=&quot;, 1)]
-    (replace: ?hint)[Гид качает головой: «Чего-то не хватает... Проверь правило про артикль (кнопка (text-style:&quot;bold&quot;)[&#39;? Help&#39;] в правом верхнем углу экрана) !»]
+    (replace: ?hint)[Гид качает головой: «Чего-то не хватает... Проверь правило про артикль (кнопка (text-style:&quot;bold&quot;)[&#39;? Help&#39;] в правом верхнем углу экрана)!»]
   ]
 ]&lt;/div&gt;
 
 |hint&gt;[]
 }</tw-passagedata><tw-passagedata pid="9" name="Маршрут_3_Шаг1" tags="" position="1025,400" size="100,100">{
 (set: $word to &quot;овощной магазин&quot;)
-(set: $targetPlace to &quot;greengrocer&quot;)
+(set: $targetPlace to &quot;greengrocer&#39;s&quot;)
 (set: $current_rule to &quot;Rule_The&quot;)
+(set: $routeTo to &quot;Маршрут_3_Шаг2&quot;)
 }
 (print: $img_blue)
 Помехи исчезают! Гид светится ровным синим светом:
-— *Связь восстановлена! Первый сигнал маяка идет из (text-style:&quot;underline&quot;)[овощного магазина]*.
+— *Связь восстановлена! Первый сигнал маяка идет из (text-style:&quot;underline&quot;)[овощного магазина]*
 ^^(Смотри в своей тетради или учебнике, как пишется подчеркнутое слово). ^^
 
 ^^(Подсказка: Спроси на местном языке, где находится (print: $word)!)^^
 |box&gt;[(input-box: bind $q1, &quot;X=&quot;, 1)]
 {
 &lt;div class=&quot;btn btn-blue btn-wide&quot;&gt;(link-repeat: &quot;Спросить Гида&quot;)[
-  (set: $clean to (lowercase: (trimmed: $q1)))
-  (if: $clean contains &quot;where is the greengrocer&quot; or $clean contains &quot;where&#39;s the greengrocer&quot;)[
-    (goto: &quot;Маршрут_3_Шаг2&quot;)
+  (set: $clean to (str-replaced:  &quot; &quot;, &quot;&quot;, (lowercase: (trimmed: $q1))))
+  (set: $clean to (str-replaced:  &quot;’&quot;, &quot;&#39;&quot;, $clean))
+  (set: $clean to (str-replaced:  &quot;`&quot;, &quot;&#39;&quot;, $clean))
+  (set: $phrase1 to (str-replaced:  &quot; &quot;, &quot;&quot;, &quot;where is the &quot; + $targetPlace))
+  (set: $phrase2 to (str-replaced:  &quot; &quot;, &quot;&quot;, &quot;where&#39;s the &quot; + $targetPlace))
+  (set: $phrase3 to (str-replaced:  &quot; &quot;, &quot;&quot;, &quot;wheres the &quot; + $targetPlace))
+  (if: $clean contains $phrase1 or $clean contains $phrase2 or $clean contains $phrase3)[
+    (goto: $routeTo)
   ]
   (else:)[
- 	(set: $q1 to &quot;&quot;)
+    (set: $q1 to &quot;&quot;)
     (replace: ?box)[(input-box: bind $q1, &quot;X=&quot;, 1)]
-    (replace: ?hint)[Гид качает головой: «Чего-то не хватает... Проверь правило про артикль (кнопка (text-style:&quot;bold&quot;)[&#39;? Help&#39;] в правом верхнем углу экрана) !»]
+    (replace: ?hint)[Гид качает головой: «Чего-то не хватает... Проверь правило про артикль (кнопка (text-style:&quot;bold&quot;)[&#39;? Help&#39;] в правом верхнем углу экрана)!»]
   ]
 ]&lt;/div&gt;
 
 |hint&gt;[]
-}
-</tw-passagedata><tw-passagedata pid="10" name="Маршрут_4_Шаг1" tags="" position="1025,525" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="10" name="Маршрут_4_Шаг1" tags="" position="1025,525" size="100,100">{
 (set: $word to &quot;почта&quot;)
 (set: $targetPlace to &quot;post office&quot;)
 (set: $current_rule to &quot;Rule_The&quot;)
+(set: $routeTo to &quot;Маршрут_4_Шаг2&quot;)
 }
 (print: $img_blue)
 Помехи исчезают! Гид светится ровным синим светом:
-— *Связь восстановлена! Первый сигнал маяка идет с (text-style:&quot;underline&quot;)[почты]*.
+— *Связь восстановлена! Первый сигнал маяка идет из (text-style:&quot;underline&quot;)[почты]*
 ^^(Смотри в своей тетради или учебнике, как пишется подчеркнутое слово). ^^
 
 ^^(Подсказка: Спроси на местном языке, где находится (print: $word)!)^^
 |box&gt;[(input-box: bind $q1, &quot;X=&quot;, 1)]
 {
 &lt;div class=&quot;btn btn-blue btn-wide&quot;&gt;(link-repeat: &quot;Спросить Гида&quot;)[
-  (set: $clean to (lowercase: (trimmed: $q1)))
-  (if: $clean contains &quot;where is the post office&quot; or $clean contains &quot;where&#39;s the post office&quot;)[
-    (goto: &quot;Маршрут_4_Шаг2&quot;)
+  (set: $clean to (str-replaced:  &quot; &quot;, &quot;&quot;, (lowercase: (trimmed: $q1))))
+  (set: $clean to (str-replaced:  &quot;’&quot;, &quot;&#39;&quot;, $clean))
+  (set: $clean to (str-replaced:  &quot;`&quot;, &quot;&#39;&quot;, $clean))
+  (set: $phrase1 to (str-replaced:  &quot; &quot;, &quot;&quot;, &quot;where is the &quot; + $targetPlace))
+  (set: $phrase2 to (str-replaced:  &quot; &quot;, &quot;&quot;, &quot;where&#39;s the &quot; + $targetPlace))
+  (set: $phrase3 to (str-replaced:  &quot; &quot;, &quot;&quot;, &quot;wheres the &quot; + $targetPlace))
+  (if: $clean contains $phrase1 or $clean contains $phrase2 or $clean contains $phrase3)[
+    (goto: $routeTo)
   ]
   (else:)[
- 	(set: $q1 to &quot;&quot;)
+    (set: $q1 to &quot;&quot;)
     (replace: ?box)[(input-box: bind $q1, &quot;X=&quot;, 1)]
-    (replace: ?hint)[Гид качает головой: «Чего-то не хватает... Проверь правило про артикль (кнопка (text-style:&quot;bold&quot;)[&#39;? Help&#39;] в правом верхнем углу экрана) !»]
+    (replace: ?hint)[Гид качает головой: «Чего-то не хватает... Проверь правило про артикль (кнопка (text-style:&quot;bold&quot;)[&#39;? Help&#39;] в правом верхнем углу экрана)!»]
   ]
 ]&lt;/div&gt;
 
 |hint&gt;[]
-}
-</tw-passagedata><tw-passagedata pid="11" name="Маршрут_1_Шаг2" tags="" position="1175,150" size="100,100">{
+}</tw-passagedata><tw-passagedata pid="11" name="Маршрут_1_Шаг2" tags="" position="1175,150" size="100,100">{
 (set: $current_rule to &quot;Rule_The_2&quot;)
 }
 (print: $img_map)
@@ -430,10 +453,11 @@ observer.observe(document.body, { childList: true, subtree: true });
 {
 ^^Напиши полный ответ по-английски (подсказка: It is in ... Road):^^
 |box&gt;[(input-box: bind $a1, &quot;X=&quot;, 1)]
-
+ 
 (link-repeat: &quot;Активировать радар&quot;)[
   (set: $clean2 to (lowercase: (trimmed: $a1)))
-  (if: $clean2 contains &quot;in park road&quot;)[
+  (set: $clean2 to (str-replaced:  &quot; &quot;, &quot;&quot;, $clean2))
+  (if: $clean2 contains (str-replaced:  &quot; &quot;, &quot;&quot;, &quot;in park road&quot;))[
     (goto: &quot;Маршрут_1_Шаг3&quot;)
   ]
   (else:)[
@@ -457,7 +481,8 @@ observer.observe(document.body, { childList: true, subtree: true });
 
 (link-repeat: &quot;Активировать радар&quot;)[
   (set: $clean2 to (lowercase: (trimmed: $a1)))
-  (if: $clean2 contains &quot;in queen street&quot;)[
+  (set: $clean2 to (str-replaced:  &quot; &quot;, &quot;&quot;, $clean2))
+ (if: $clean2 contains (str-replaced:  &quot; &quot;, &quot;&quot;,&quot;in queen street&quot;))[
     (goto: &quot;Маршрут_2_Шаг3&quot;)
   ]
   (else:)[
@@ -474,7 +499,7 @@ observer.observe(document.body, { childList: true, subtree: true });
 Гид отвечает:
 — *It is in **Park Road**!*
 
-Ты бежишь на Park Road и заходишь в темный магазин.  Эфирной батареи здесь нет, но на верстаке лежит мокрая записка (часть букв размыло):
+Ты бежишь на Park Road и заходишь в темный овощной магазин.  Эфирной батареи здесь нет, но на верстаке лежит мокрая записка (часть букв размыло):
 &gt; *&quot;Батарею отвезли в гараж (**garage**)! Посмотри на карту: гараж находится на **M _ _ _  Road**. Введи координаты для радара!&quot;*
 {
 ^^Напиши полный ответ по-английски (подсказка: It is in ... Road):^^
@@ -482,7 +507,8 @@ observer.observe(document.body, { childList: true, subtree: true });
 
 (link-repeat: &quot;Активировать радар&quot;)[
   (set: $clean2 to (lowercase: (trimmed: $a1)))
-  (if: $clean2 contains &quot;in mill road&quot;)[
+  (set: $clean2 to (str-replaced:  &quot; &quot;, &quot;&quot;, $clean2))
+ (if: $clean2 contains (str-replaced:  &quot; &quot;, &quot;&quot;,&quot;in mill road&quot;))[
     (goto: &quot;Маршрут_3_Шаг3&quot;)
   ]
   (else:)[
@@ -506,7 +532,8 @@ observer.observe(document.body, { childList: true, subtree: true });
 
 (link-repeat: &quot;Активировать радар&quot;)[
   (set: $clean2 to (lowercase: (trimmed: $a1)))
-  (if: $clean2 contains &quot;in new street&quot;)[
+  (set: $clean2 to (str-replaced:  &quot; &quot;, &quot;&quot;, $clean2))
+ (if: $clean2 contains (str-replaced:  &quot; &quot;, &quot;&quot;,&quot;in new street&quot;))[
     (goto: &quot;Маршрут_4_Шаг3&quot;)
   ]
   (else:)[
@@ -525,8 +552,11 @@ observer.observe(document.body, { childList: true, subtree: true });
 |box&gt;[(input-box: bind $q2, &quot;X=&quot;, 1)]
 {
 (link-repeat: &quot;Вызвать Гида по рации&quot;)[
-  (set: $clean3 to (lowercase: (trimmed: $q2)))
-  (if: $clean3 contains &quot;where is the baker&quot; or $clean3 contains &quot;where&#39;s the baker&quot;)[
+  (set: $clean3 to (lowercase: (trimmed: $q2)))  
+  (set: $clean3 to (str-replaced: &quot;’&quot;, &quot;&#39;&quot;, $clean3))
+  (set: $clean3 to (str-replaced: &quot; &quot;, &quot;&quot;, $clean3))
+  (set: $clean3 to (str-replaced:  &quot;`&quot;, &quot;&#39;&quot;, $clean3))
+  (if: $clean3 contains (str-replaced: &quot; &quot;, &quot;&quot;, &quot;where is the baker&quot;) or $clean3 contains (str-replaced:  &quot; &quot;, &quot;&quot;, &quot;where&#39;s the baker&quot;))[
     (replace: ?radio_result)[
       &lt;p&gt;&lt;i&gt;Рация шипит и оживает голосом Гида...&lt;/i&gt;&lt;/p&gt;
       (print: $audio_1)
@@ -562,7 +592,10 @@ observer.observe(document.body, { childList: true, subtree: true });
 {
 (link-repeat: &quot;Вызвать Гида по рации&quot;)[
   (set: $clean3 to (lowercase: (trimmed: $q2)))
-  (if: $clean3 contains &quot;where is the garage&quot; or $clean3 contains &quot;where&#39;s the garage&quot;)[
+  (set: $clean3 to (str-replaced:  &quot; &quot;, &quot;&quot;, $clean3))
+  (set: $clean3 to (str-replaced:  &quot;’&quot;, &quot;&#39;&quot;, $clean3))
+  (set: $clean3 to (str-replaced:  &quot;`&quot;, &quot;&#39;&quot;, $clean3))
+  (if: $clean3 contains (str-replaced:  &quot; &quot;, &quot;&quot;, &quot;where is the garage&quot;) or $clean3 contains (str-replaced:  &quot; &quot;, &quot;&quot;, &quot;where&#39;s the garage&quot;))[
     (replace: ?radio_result)[
       &lt;p&gt;&lt;i&gt;Рация шипит и оживает голосом Гида...&lt;/i&gt;&lt;/p&gt;
       (print: $audio_2)
@@ -598,7 +631,10 @@ observer.observe(document.body, { childList: true, subtree: true });
 {
 (link-repeat: &quot;Вызвать Гида по рации&quot;)[
   (set: $clean3 to (lowercase: (trimmed: $q2)))
-  (if: $clean3 contains &quot;where is the post office&quot; or $clean3 contains &quot;where&#39;s the post office&quot;)[
+  (set: $clean3 to (str-replaced:  &quot; &quot;, &quot;&quot;, $clean3))
+  (set: $clean3 to (str-replaced:  &quot;’&quot;, &quot;&#39;&quot;, $clean3))
+  (set: $clean3 to (str-replaced:  &quot;`&quot;, &quot;&#39;&quot;, $clean3))
+  (if: $clean3 contains (str-replaced:  &quot; &quot;, &quot;&quot;, &quot;where is the post office&quot;) or $clean3 contains (str-replaced:  &quot; &quot;, &quot;&quot;, &quot;where&#39;s the post office&quot;))[
     (replace: ?radio_result)[
       &lt;p&gt;&lt;i&gt;Рация шипит и оживает голосом Гида...&lt;/i&gt;&lt;/p&gt;
       (print: $audio_3)
@@ -634,7 +670,10 @@ observer.observe(document.body, { childList: true, subtree: true });
 {
 (link-repeat: &quot;Вызвать Гида по рации&quot;)[
   (set: $clean3 to (lowercase: (trimmed: $q2)))
-  (if: $clean3 contains &quot;where is the greengrocer&quot; or $clean3 contains &quot;where&#39;s the greengrocer&quot;)[
+  (set: $clean3 to (str-replaced:  &quot; &quot;, &quot;&quot;, $clean3))
+  (set: $clean3 to (str-replaced:  &quot;’&quot;, &quot;&#39;&quot;, $clean3))
+  (set: $clean3 to (str-replaced:  &quot;`&quot;, &quot;&#39;&quot;, $clean3))
+  (if: $clean3 contains (str-replaced:  &quot; &quot;, &quot;&quot;, &quot;where is the greengrocer&quot;) or $clean3 contains (str-replaced:  &quot; &quot;, &quot;&quot;, &quot;where&#39;s the greengrocer&quot;))[
     (replace: ?radio_result)[
       &lt;p&gt;&lt;i&gt;Рация шипит и оживает голосом Гида...&lt;/i&gt;&lt;/p&gt;
       (print: $audio_4)
